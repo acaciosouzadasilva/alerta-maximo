@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ALERTA MÁXIMO: Gabriel</title>
+    <!-- Tailwind CSS para um design moderno e rápido -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <style>
+        /* Efeito Parallax */
+        .parallax-bg {
+            background-image: url('https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1920&q=80');
+            background-attachment: fixed;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-size: cover;
+        }
+        /* Glassmorphism para o card */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+    </style>
+</head>
+<body class="bg-slate-950 text-slate-100 font-sans antialiased overflow-x-hidden">
+
+    <!-- Seção Principal com Parallax -->
+    <main class="parallax-bg min-h-screen flex items-center justify-center relative px-4">
+        <!-- Overlay escuro para dar contraste -->
+        <div class="absolute inset-0 bg-slate-950/80 backdrop-brightness-50"></div>
+
+        <!-- Conteúdo Principal -->
+        <div class="glass-card max-w-3xl w-full rounded-3xl p-8 md:p-12 text-center shadow-2xl relative z-10 transform hover:scale-[1.01] transition-transform duration-300">
+            
+            <!-- Badge de Alerta -->
+            <span class="inline-flex items-center gap-1.5 py-1.5 px-4 rounded-full text-xs font-semibold bg-red-500/10 text-red-400 border border-red-500/20 uppercase tracking-widest animate-pulse mb-8">
+                <span class="w-2 h-2 rounded-full bg-red-500"></span> Intimação Urgente
+            </span>
+
+            <!-- Mensagem Principal -->
+            <h1 class="text-4xl md:text-6xl font-black tracking-tight mb-6 bg-gradient-to-r from-white via-slate-200 to-slate-400 bg-clip-text text-transparent">
+                Gabriel, você foi intimado a voltar para sua mesa até as 17:00.
+            </h1>
+            
+            <p class="text-slate-400 text-lg mb-12 max-w-md mx-auto">
+                O tempo está correndo e o RH já está de olho. Evite medidas drásticas.
+            </p>
+
+            <!-- Grid do Contador Regressivo -->
+            <div class="grid grid-cols-3 gap-4 max-w-md mx-auto mb-8">
+                <!-- Horas -->
+                <div class="bg-slate-900/50 p-4 rounded-2xl border border-slate-800">
+                    <span id="hours" class="block text-3xl md:text-5xl font-mono font-bold text-red-500">00</span>
+                    <span class="text-xs uppercase tracking-wider text-slate-500 font-medium">Horas</span>
+                </div>
+                <!-- Minutos -->
+                <div class="bg-slate-900/50 p-4 rounded-2xl border border-slate-800">
+                    <span id="minutes" class="block text-3xl md:text-5xl font-mono font-bold text-red-500">00</span>
+                    <span class="text-xs uppercase tracking-wider text-slate-500 font-medium">Minutos</span>
+                </div>
+                <!-- Segundos -->
+                <div class="bg-slate-900/50 p-4 rounded-2xl border border-slate-800">
+                    <span id="seconds" class="block text-3xl md:text-5xl font-mono font-bold text-red-400 animate-pulse">00</span>
+                    <span class="text-xs uppercase tracking-wider text-slate-500 font-medium">Segundos</span>
+                </div>
+            </div>
+
+            <!-- Botão de "Check-in" de brincadeira -->
+            <button onclick="alert('Sentou na cadeira? Acho bom.')" class="bg-white hover:bg-slate-200 text-slate-950 font-bold py-3 px-8 rounded-xl transition-all duration-200 shadow-lg shadow-white/5 hover:shadow-white/10 active:scale-95 cursor-pointer">
+                Já estou na mesa!
+            </button>
+        </div>
+    </main>
+
+    <!-- Rodapé Minimalista -->
+    <footer class="absolute bottom-4 w-full text-center text-xs text-slate-600 z-10">
+        Gerência de Monitoramento de Gabriels &copy; 2026
+    </footer>
+
+    <!-- Lógica do Contador Regressivo -->
+    <script>
+        function updateCountdown() {
+            const now = new Date();
+            
+            // Define o alvo para hoje às 17:00:00
+            const target = new Date();
+            target.setHours(17, 0, 0, 0);
+
+            // Se já passou das 17:00 hoje, define o alvo para amanhã no mesmo horário
+            if (now > target) {
+                target.setDate(target.getDate() + 1);
+            }
+
+            const difference = target - now;
+
+            // Cálculos de tempo
+            const hours = Math.floor((difference / (1000 * 60 * 60)) % 24);
+            const minutes = Math.floor((difference / (1000 * 60)) % 60);
+            const seconds = Math.floor((difference / 1000) % 60);
+
+            // Atualiza o HTML com dois dígitos
+            document.getElementById('hours').innerText = String(hours).padStart(2, '0');
+            document.getElementById('minutes').innerText = String(minutes).padStart(2, '0');
+            document.getElementById('seconds').innerText = String(seconds).padStart(2, '0');
+        }
+
+        // Executa a função imediatamente e depois a cada 1 segundo
+        updateCountdown();
+        setInterval(updateCountdown, 1000);
+    </script>
+</body>
+</html>
